@@ -178,7 +178,7 @@ a.who:hover b{text-decoration:underline}
 .tbl{overflow-x:auto;margin:.6em -16px 0;padding:0 16px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:.35em .5em;text-align:left;vertical-align:top}
-.recruit td:first-child,.recruit td:nth-child(2){white-space:nowrap}
+.names td:first-child,.recruit td:first-child,.recruit td:nth-child(2){white-space:nowrap}
 .recruit td:nth-child(2) a{display:block}
 .recruit td:last-child{min-width:16em}
 @media (max-width:640px){.recruit thead{display:none}.recruit tr{display:grid;grid-template-columns:auto 1fr;border-bottom:1px solid var(--line)}
@@ -203,7 +203,8 @@ table.stat{width:auto;min-width:100%;font-size:14px;font-variant-numeric:tabular
 .stat td small{color:var(--muted);font-size:12px;margin-left:.3em}
 .stat tbody tr:hover td{background-color:var(--mark)}
 
-.stat .w{display:block;white-space:normal;min-width:15em;max-width:26em}  /* 说明文字可以换行 */
+.stat .w{display:block;white-space:normal;min-width:12em;max-width:26em}  /* 说明文字可以换行 */
+.stat:has(.w) :is(th,td){padding:.38em .6em}  /* 列多的武器表收窄，说明不用横向滚动也能看到 */
 
 /* 全文搜索 */
 form.search{display:flex;gap:8px;margin:1.1em 0 .4em;max-width:36rem}

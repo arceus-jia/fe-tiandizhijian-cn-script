@@ -173,46 +173,46 @@ def script(rom, tbl, i, faces, state=None, voice=None):
 SLOT_FIXES = {}
 # 原文站位码与实际站位对不上、推断不出的个别段落，按剧情手动指定：文本ID -> {台词: 说话人}
 SPEAKER_FIXES = {  # 多是画面外先开口、随后才登场的人
-    0x8EE: {'萨丝！': '萨娅', '果然还是在这里…！': '萨娅'},  # 战斗对话，萨娅先开口
-    0x951: {'呵呵！': '谢尔盖'}, 0x9CB: {'啊！': '山贼'},  # 帕斯卡「喂，那里的矮子！」
-    0x9D2: {'朱诺大人！大事不好了！': '士兵'}, 0x9D4: {'不要那么轻视。': '洛基'},
-    0x9FD: {'等一下！': '朱诺'},  # 下一段 #09F7 / #0A00 登场
-    0xA03: {'不知道害怕的陌生人。': '扎卡里', '就这样让你活着回去是不行的！': '扎卡里'},  # 头像载入在没有选位置的时候
-    0xA05: {'喂喂喂！': '泰格', '突然进来也不打招呼啊！': '泰格'}, 0xA0D: {'真的，这样就不会被敌人察觉了吧？': '修道院长'},
-    0xA2F: {0: '特莱吉娜', 1: '特莱吉娜'}, 0xA36: {'等一下！': '布露妮娅'}, 0xA4C: {'哎呀，把我忘了就麻烦了。': '西克尼'},
-    0xA8E: {'失礼了！': '士兵'}, 0xB10: {'肯特，请抬起头来。': '琳'},
-    0xC84: {'族长，请不要欺负大小姐。': '托格里尔'},  # 萨丝接着喊「爷爷！」
-    0xC3D: {'你在这里吗？': '阿鲁艾尔'},  # 随后登场
+    0x951: {'嘎啊！': '雷夫'},  # 扑向谢尔盖被打倒
+    0x9CB: {'嘁！': '山贼'},  # 帕斯卡「喂，那边的矮子！」
+    0x9D2: {'朱诺大人！大事不好了！': '士兵'}, 0x9D4: {'不可轻视她。': '洛基'},
+    0x9FD: {'慢着！': '朱诺'},  # 下一段 #09F7 / #0A00 登场
+    0xA05: {'喂喂！': '泰戈尔', '突然闯进来连招呼都不打！': '泰戈尔'}, 0xA0D: {'这样真的就不会被敌人探知到了吗？': '修道院长'},
+    0xA2F: {0: '特莱吉娜', 1: '特莱吉娜'}, 0xA36: {'慢着！': '布露妮娅'},
+    0xA3D: {'哎呀，把我忘了可不好办啊。': '希克妮'}, 0xA8E: {'打扰了！': '士兵'}, 0xB10: {'肯特，抬起头来。': '琳'},
+    0xC84: {'族长，您就别为难大小姐啦。': '托格里尔'},  # 察丝接着喊「爷爷！」
+    0xC3D: {'您在这种地方吗。': '阿鲁艾尔'},  # 随后登场
 }
 # 头像号 -> 名字：人物表里没有的头像，以及人物表里指向的是烈火残留条目、或小首领借用了杂兵头像的。逐个渲染出脸、对照台词认的
 FACE_NAMES = {
     0x4A: '阿鲁艾尔',  # 运输队被击倒时的台词（残留文本 #0A7C，底作里是马利纳斯）
     0x8B: '米卡鲁',  # 《烈火之剑》的山贼，头像和底作同一张；只出现在残留文本 #08C8
     0x10: '琳', 0x57: '琳',  # 被俘后的琳（#0859、#094F）
-    0x1B: '特修斯',  # 人物表里先出现的是阿托斯（残留条目）；#0859 葛拉哈称「洛基先生，特修斯先生」
+    0x1B: '特修斯',  # 人物表里先出现的是阿特斯（残留条目）；#0859 葛拉哈称「洛基先生，特修斯先生」
     0x28: '朱诺',  # #09C4 自称「保守派盟主代理朱诺」
     0x29: '纳西恩',  # #089C 甘兹称「纳西恩大人」
     0x2A: '传令骑士',  # #0912 传达伯尔尼国王命令的龙骑士，没有报名字
     0x30: '泽农', 0x54: '泽农',  # 露出伤疤的脸（#0BCC）、幻影（#0A79）
-    0x33: '艾尼奥',  # 不安的表情（#09A7「艾尼奥也不要露出不安的表情」）
+    0x33: '艾妮奥',  # 不安的表情（#09A7）
     0x34: '苏',  # #08C2 萨娅喊「苏！」
-    0x39: '莉蒂亚',  # #09C9 戴眼罩的莉蒂亚（「莉蒂雅小姐」）
-    0x3A: '特莱吉娜', 0x3B: '泰格',  # 人物表里先出现的是残留条目（萨丝、阿鲁艾尔）
+    0x39: '莉迪亚',  # #09C9 戴眼罩的莉迪亚
+    0x3A: '特莱吉娜', 0x3B: '泰戈尔',  # 人物表里先出现的是残留条目（察丝、阿鲁艾尔）
     0x3E: '司祭',  # #0A13 借给众人房子的神父，没有报名字
-    0x3F: '基甸',  # #0A74
+    0x3F: '吉迪翁',  # #0A74
     0x41: '安娜', 0xDF: '安娜',
-    0x45: '雷纳特',  # #09CC「叫我雷纳特就可以了」
+    0x45: '雷纳多',  # #09CC「叫我雷纳多就行」
     0x46: '罗伊',  # #0B78
-    0x47: '布露妮娅',  # #0A36 萨丝称「布露妮娅大人」；人物表里的莉蒂亚是残留条目
+    0x47: '布露妮娅',  # #0A36 察丝称「布露妮娅殿下」；人物表里的是没有名字的残留条目
     0x53: '伊冬',  # #0A92 塞菲尔喊「伊冬在吗！」
+    0x9B: '艾利乌德', 0x9D: '艾利乌德',  # 尾声（#0C3C、#0C8D）、泽农现身（#0A79）
     0x59: '肯特',  # #0B0B
     0x5D: '玛多克',  # #09DF
-    0x7A: '奈哥尔',  # 剪影（#0BAB「那家伙就是奈哥儿！」）
+    0x7A: '奈哥尔',  # 剪影（#0BAB「那家伙就是奈哥尔」）
     0xA2: '修道院长',  # #0A0D
     0xA4: '伊斯特拉伯爵',  # #089C 纳西恩称「伯爵殿下」
     **{k: '士兵' for k in (0xA5, 0xA7, 0xA8)},
     0xA3: '士兵',  # #0C51「宴会准备好了。萨娅大人，各位」
-    0xA6: '伯尔尼兵',  # 红甲杂兵；巴特（第24章小首领）也用这张脸
+    0xA6: '伯尔尼兵',  # 红甲杂兵；帕特（第24章小首领）也用这张脸
     0xBA: '蒙面人', 0xBC: '山贼', 0xBD: '山贼',
     **{k: '市民' for k in (0xAA, 0xAB, 0xB0, 0xB1, 0xB8, 0xB9)},
     0xFEFF: '（当前角色）',  # [LoadFace 0xFFFF]：触发事件的单位
@@ -223,7 +223,7 @@ def face_names(rom, tbl):
     """头像编号 -> 人名：人物表 +6 的头像号，其余手动补。"""
     faces = {}
     for _, name_id, a in table(rom, tbl, CHAR_TABLE, 0x34, 4):
-        if rom.u16(a + 6):
+        if rom.u16(a + 6) and text(rom, tbl, name_id) not in ('', BLANK):
             faces.setdefault(rom.u16(a + 6), text(rom, tbl, name_id))
     faces.update(FACE_NAMES)
     return faces
@@ -238,13 +238,12 @@ def table(rom, tbl, base, size, num_off):
     return rows
 
 
-KANA = re.compile('[ぁ-ゖァ-ヺ]')
+BLANK = '空'  # 译者把用不到的底包文本统一换成了「空」
 
 
 def residue(rom, tbl, t):
-    """没有译成中文的日文：Huffman 压缩（汉化组改过的文本都是未压缩的，指针带 0x80000000），且含假名。
-    绝大多数是底包《烈火之剑》的原文残留；少数是本作自己的台词漏译了（如 #0BFF、#0AA5），它们被事件脚本引用，照样收进剧情页。"""
-    return rom.u32(rom.table + t * 4) < 0x88000000 and bool(KANA.search(text(rom, tbl, t)))
+    """用不到的底包文本（译者填成了「空」）。"""
+    return text(rom, tbl, t) == BLANK
 
 
 def reuses_faces(raw):
@@ -276,7 +275,7 @@ OP_COUNT = 0xEC
 CLEAR_UNITS = 0x0807B32D  # 指令 0x3C 调用的函数：清掉全部敌军和友军（换到过场地图、换回战场时用）
 CLEAR_FACES = 0x0800EBBD  # 清掉头像和对话框
 PARTY_FUNC, PARTY_LINES = 0x0807EA0D, 0xD87684  # 指令 0x40 调用的函数：按表（每项 8 字节 [角色][文本ID]，角色 0 结束）让出击的同伴各说一句
-FINALE = {42: (0x09032500, 0x09032F00)}  # 通关（指令 0x80）之后播放的剧情：片尾前、片尾后各一段（见 0x08013130、0x08013160 → 0x08D8A0E0、0x08D8A148）
+FINALE = {42: (0xD8A0E8, 0xD8A150)}  # 通关（指令 0x80）之后播放的剧情：片尾前、片尾后各一段，这里是存放脚本指针的地方（见 0x08013130、0x08013160 → 0x08D8A0E0、0x08D8A148）
 CG_COUNT, BG_COUNT = 66, 95
 SCRIPTS = range(0x08D00000, 0x09B00000)
 # 剧情章节按 0x7F（进入下一章）指令连起来的播放顺序；其余章节条目（12、18、25、30、32、33、35、38、41、43～47）是没用到的烈火原版残留
@@ -407,24 +406,31 @@ def flag_names(rom, k, names):
             continue
         a, b = w & 0xFF, w >> 8 & 0xFF
         if kind == 'talk' and a in names and b in names:
-            out.setdefault(f, f'{names[a]}与{names[b]}交谈过')  # 同一个旗标可能还有一行占位用的配对（第7章 萨娅×蒙太古），以第一行为准
+            out.setdefault(f, f'{names[a]}与{names[b]}交谈过')  # 同一个旗标可能还有一行占位用的配对（第7章 萨娅×蒙塔古），以第一行为准
         elif c == 6:
             out.setdefault(f, '拜访过村庄')
     out.setdefault(2, '击败首领')
+    for f, cs in RECRUITED.items():
+        out[f] = ('【' + '、'.join(names.get(c, '?') for c in cs) + '没有加入时】', ''.join(f'【{names.get(c, "?")}加入时】' for c in cs))
     out.update(FLAG_SIDES.get(k, {}))
     return out
 
 
 # 由事件脚本、首领表等设的旗标：{章节序号: {旗标: (没设时的标签, 设了时的标签)}}，逐个查过是谁设的
 FLAG_SIDES = {
-    15: {0x14: ('【西克尼没有参战，或已被说服时】', '【西克尼参战且没有被说服时】')},  # 第13回合设，艾琳娜、菲娜说服后清掉
-    22: {1: ('【贾尔斯未阵亡时】', '【贾尔斯阵亡时】')},  # 贾尔斯的阵亡台词带旗标 1
-    27: {f: ('【还没有拜访完四个村庄时】', '【四个村庄都拜访过之后】') for f in (5, 6, 7, 8)},
+    10: {25: ('【村民未阵亡时】', '【村民阵亡时】')},
+    15: {9: ('【没有说服希克妮时】', '【说服了希克妮时】')},  # 艾琳娜或法伊娜说服
+    22: {0x88: ('【希克妮在队时】', '【希克妮不在队时】'), 36: ('【塞菲尔未阵亡时】', '【塞菲尔阵亡时】'), 6: ('【没有说服海因里希时】', '【说服了海因里希时】')},
+    42: {0x88: ('【希克妮在队时】', '【希克妮不在队时】')},
+    27: {3: ('【基林古未阵亡时】', '【基林古阵亡时】'), **{f: ('【还没有拜访完四个村庄时】', '【四个村庄都拜访过之后】') for f in (5, 6, 7, 8)}},
     29: {6: ('【防线没有被突破时】', '【防线被突破过时】')},
 }
+# 说服、救出加入时设的全局旗标（结尾用来判断）：旗标 -> 角色
+RECRUITED = {0x69: (0x16,), 0x6A: (0x22,), 0x6B: (0x2C,), 0x6C: (0x31,), 0x6D: (0x32, 0x5B), 0x6E: (0x35,), 0x6F: (0x36,), 0x71: (0x23,)}
 # 条件太绕、自动标不准的：文本ID -> 标签
 STORY_TAGS = {
     0xA5B: '【救出过市民时】', 0xB33: '【敌军第2次突破防线时】', 0xB25: '【敌军第3次突破防线时】',
+    0xA0B: '【说服了希克妮时】', 0xA09: '【没有说服希克妮，或希克妮已阵亡时】',  # 没有说服的话，本章结束时也会设上阵亡的旗标 0x88
     # 第17章外传：五个市民逐个检查是否在场
     0xABC: '【击败首领后】【市民全部牺牲时】', 0xACB: '【市民部分牺牲时】', 0xAB9: '【市民全部存活时】',
     0xA41: '【市民有人存活时】', 0xADC: '【市民全部牺牲时】', 0xAA9: '【市民全部存活时】',
@@ -474,7 +480,7 @@ def chapter_scripts(rom, k, names):
     # （第19章：特修斯的阵亡台词带旗标 3）
     if any(f == 3 for _, _, f, _, _ in lists) or (k, 3) in boss_flags(rom) or any(('setflag', 3) in ops[p] for _, p, _ in out):
         out.append(('end', end, ''))
-    for p in FINALE.get(k, ()):
+    for p in map(rom.u32, FINALE.get(k, ())):
         out.append(('end', p, '【通关后】'))
         ops[p] = walk(rom, p)
     seen, res = set(), []
@@ -523,7 +529,7 @@ def cond_sides(rom, cond, names, flags):
         n = flags[x]
         if isinstance(n, tuple):
             return n if op == 0x4A else n[::-1]
-        no = n[:-2] + '未阵亡' if n.endswith('阵亡') else f'没有{n[:-1]}' if n.endswith('过') else f'未{n}'
+        no = n[:-2] + '未阵亡' if n.endswith('阵亡') else n[:-3] + '没有交谈过' if n.endswith('交谈过') else f'没有{n[:-1]}' if n.endswith('过') else f'未{n}'
         sides = (f'【{no}时】', f'【{n}时】')
         return sides if op == 0x4A else sides[::-1]
     if op in (0x46, 0x47):
@@ -582,7 +588,19 @@ def branch_tags(rom, ev, names, flags):
         for side, ps in zip(sides, (then, jump)):
             for p in ps:
                 tags.setdefault(p, []).append(side)
-    return {p: ''.join(dict.fromkeys(v)) for p, v in tags.items()}
+    return {p: in_party(''.join(dict.fromkeys(v))) for p, v in tags.items()}
+
+
+def in_party(tag):
+    """同时要求「加入」和「未阵亡」的，合并成「在队」。"""
+    for n in re.findall('【([^【】]+?)加入时】', tag):
+        if n.endswith('没有'):
+            continue
+        if f'【{n}在队时】' in tag:
+            tag = tag.replace(f'【{n}加入时】', '').replace(f'【{n}未阵亡时】', '')
+        elif f'【{n}未阵亡时】' in tag:
+            tag = tag.replace(f'【{n}加入时】', '').replace(f'【{n}未阵亡时】', f'【{n}在队时】')
+    return tag
 
 
 BLACK = 'bg/91'  # 全黑的背景，不当场景图
@@ -629,6 +647,8 @@ def scene_story(rom, tbl, faces, k, names):
                     reuse = e[2] or reuses_faces(rom.raw(t))
                     st = state if reuse and not new_scene and state else {'slots': {}, 'cur': None}
                     lines = script(rom, tbl, t, faces, st, '画外音' if reuse and new_scene else None)
+                    if text(rom, tbl, t).startswith('～通关条件～'):
+                        lines = by_line(rom, tbl, t)
                     state, new_scene = st, False
                     if t not in seen and lines:
                         b = btags.get(pos, '')
@@ -679,14 +699,15 @@ def quote_tables(rom, tbl):
         e += 16
     e = SUPPORT_TABLE
     while d[e]:
-        supports.append((d[e], d[e + 1]))
+        if d[e] in JOIN and d[e + 1] in JOIN:  # 0x38 × 西蒙：0x38 是底包残留的条目，不会加入
+            supports.append((d[e], d[e + 1]))
         e += 20
     return tags, chapter, supports, names
 
 
 # ---------------- 能力、道具、敌军 ----------------
 STATS = ('HP', '力量', '技术', '速度', '幸运', '守备', '魔防', '体格', '移动')
-UNIT_DEFS = (range(0x08D8E000, 0x08DB0000), range(0x09900000, 0x09920000))  # 部队配置所在的区域（原版地址、作者扩展区）
+UNIT_DEFS = (range(0x08D8E000, 0x08DB0000), range(0x09900000, 0x09920000), range(0x09270000, 0x092A0000))  # 部队配置所在的区域（原版地址、作者扩展区、1.22 版新加的）
 
 
 def unit_group(rom, tbl, ptr):
@@ -743,10 +764,10 @@ def chapter_enemies(rom, tbl, k, names):
     return out
 
 
-SOLO_ENDINGS = {0x39: 0xD6E}  # 布鲁诺的结局：顺序表里这一条的人物编号填成了霍尔格，所以游戏里不会播放（文本也没译）
+SOLO_ENDINGS = {0x39: 0xD6E}  # 布鲁诺的结局：顺序表里这一条的人物编号填成了霍尔格，所以游戏里不会播放
 ENDING_TITLES = 0x1924000  # 结局称号：每项 8 字节 [人物][-][称号文本]，人物 0 结束；51 人，就是全部我方角色（重定位过）
 # 加入方式：人物编号 -> (章节序号, 说明)，从各章事件脚本里的载入 / 改变阵营指令读出来；等级、职业、携带物品取自那一章的部队配置
-# （人物表里的等级和职业不一定是实际加入时的：亚拉夫表里 8 级、加入时 5 级，莉赛特表里是轻骑士、加入时是修女）
+# （人物表里的等级和职业不一定是实际加入时的：雅拉夫表里 8 级、加入时 5 级，莉赛特表里是轻骑士、加入时是修女）
 JOIN = {
     0x01: (0, '章节开始时加入'),
     **{c: (1, '章节开始时加入') for c in (0x07, 0x09, 0x04, 0x05, 0x06)},
@@ -760,11 +781,11 @@ JOIN = {
     0x20: (9, '第1回合加入'), 0x21: (9, '第1回合加入'), 0x22: (9, '敌人，让西蒙或卡米拉去交谈'),
     0x23: (10, '第1回合加入'), 0x24: (11, '本章结束后加入'),
     0x3E: (13, '拜访村庄'), 0x2A: (13, '萨娅到达撤离地点，本章结束时加入'),
-    0x2E: (15, '敌人，让萨娅或格里布去交谈'), 0x30: (15, '拜访村庄'), 0x2F: (16, '第1回合加入'),
+    0x2E: (15, '敌人，让萨娅或格雷布去交谈'), 0x30: (15, '拜访村庄'), 0x2F: (16, '第1回合加入'),
     0x2C: (17, '第6回合作为敌人出现，让萨娅去交谈'), 0x2B: (19, '救出戴杨时一起出现，让萨娅与戴杨交谈'),
     0x31: (20, '敌人，让文斯去交谈'), 0x32: (21, '被关押的友军，救出后加入'), 0x5B: (21, '被关押的友军，救出后加入'),
-    0x33: (22, '第1回合加入'), 0x34: (22, '第1回合加入'), 0x36: (22, '第5回合作为敌人出现，让伊莉莎或埃德加去交谈'),
-    0x35: (23, '第1回合加入'), 0x39: (27, '本章结束时加入'), 0x37: (34, '本章结束后加入（前面的战斗中没有击败过萨丝时）'), 0x5E: (37, '拜访村庄'),
+    0x33: (22, '第1回合加入'), 0x34: (22, '第1回合加入'), 0x36: (22, '第5回合作为敌人出现，让伊莱莎或埃德加去交谈'),
+    0x35: (23, '第1回合加入'), 0x39: (27, '本章结束时加入'), 0x37: (34, '本章结束后加入（前面的战斗中没有击败过察丝时）'), 0x5E: (37, '拜访村庄'),
 }
 CLASS_COUNT = 0x5B
 TRANSPORT = 0x59  # 阿鲁艾尔转职后的运输队，和转职前（0x44）同名
@@ -836,7 +857,7 @@ def item_data(rom, tbl):
     d, items = rom.d, []
     for k, nid, a in table(rom, tbl, ITEM_TABLE, 0x24, 6):
         kind, attr, uses, rk, rng = d[a + 7], rom.u32(a + 8), d[a + 0x14], d[a + 0x1C], d[a + 0x19]
-        if kind not in ITEM_TYPES:  # 舞蹈、吹奏不是实际道具
+        if kind not in ITEM_TYPES or residue(rom, tbl, nid):  # 舞蹈、吹奏不是实际道具；没用到的道具名字是「空」
             continue
         bonus, eff = rom.u32(a + 0xC) - 0x08000000, rom.u32(a + 0x10) - 0x08000000
         targets = []
@@ -881,7 +902,7 @@ def people(rom, tbl, pages, chars, pids):
     own, desc = {c['name'] for c in chars}, {}
     for k, nid, a in table(rom, tbl, CHAR_TABLE, 0x34, 4):
         n, d = text(rom, tbl, nid), text(rom, tbl, rom.u16(a + 2)).replace('\n', ' ').replace('\u3000', ' ')
-        if d and d != n and not KANA.search(d) and n not in own:
+        if d and d not in (n, BLANK) and n not in own:
             desc.setdefault(n, d)
     for c in chars:
         a = CHAR_TABLE + c['id'] * 0x34
@@ -911,7 +932,7 @@ def build_pages(rom, tbl, faces):
             if not (carry and prev == t - 1 and reuses_faces(rom.raw(t))):  # 编号紧接上一段、没载入就开口：接着上一段的场面
                 st = {'slots': {}, 'cur': None}
             lines, prev = script(rom, tbl, t, faces, st), t
-            if t in tags:  # 战斗、阵亡台词：说话的就是表里登记的人（杂兵头像的小首领巴特、埃蒙等按表里的名字）
+            if t in tags:  # 战斗、阵亡台词：说话的就是表里登记的人（杂兵头像的小首领帕特、伊蒙等按表里的名字）
                 lines = quote_speaker(lines, tags[t], faces)
             if t not in done and lines:
                 out.append((t, tag(t) if tag else tags.get(t, ''), lines))
@@ -966,18 +987,20 @@ def build_pages(rom, tbl, faces):
 
 
 def quote_speaker(lines, tag, faces):
-    """战斗、阵亡台词的说话人：只登记了一个人的，全部是他说的；两个人的按头像认，认不出是这两人的保持原样。"""
+    """战斗、阵亡台词的说话人：登记了两个人的按头像认；只登记了一个人的，全部是此人说的（头像可能借用别人的），
+    除非按头像认出此人和别人都说了话（#0A15 戴杨阵亡时萨娅的呼喊）。"""
     who = tag.partition('】')[2]
-    return lines if ' × ' in who else [(who, s) for _, s in lines]
+    sp = {s for s, _ in lines}
+    return lines if ' × ' in who or who in sp and len(sp) > 1 else [(who, s) for _, s in lines]
 
 
 # 没有任何脚本或表格引用、但明显是本作剧情的文本（早期版本的对话、改写过的重复段落），逐条看过后挑出来的；
 # 其余没用到的多是《烈火之剑》军师、教学、评价部分的译文，归在「其他文本」
 UNUSED_STORY = {int(x, 16) for x in """
 858 88B 8B3 8D1 8DD 8DE 8F2 8F4 8FC 8FF 900 904 91D 920 925 927 92E 92F 935 936 937 939 93A 940 942 945 948 9A0 9A1 9A2 9BC 9C2 9DE 9F1
-A0E A15 A2D AD3 AD5 ADB ADE AE9 AF5 AF8 AFD B09 B0A B13 B19 B1A B1D B54 C71 D66 D67
+A0E A2A A2D AD3 AD5 AE9 AF5 AF8 AFD B09 B0A B19 B1A B1D B36 B39 B44 B45 B54 B9B BD3 BF6 C4F C71 C7B F50
 """.split()}
-PLACEHOLDER = re.compile('不要|[・…。 ]*')  # 作者或汉化组的占位文本：整条只有「不要」（＝不需要）或省略号
+PLACEHOLDER = re.compile('不要|空|[・…。 ]*')  # 占位文本：整条只有「不要」（＝不需要）、「空」或省略号
 
 
 def ending_page(rom, tbl, names, entries, done):

@@ -15,7 +15,7 @@ import zlib
 from collections import Counter
 
 import tdgfx
-from tdtext import CHAPTER_DATA, KANA, POINTER_TABLE, RANKS, STATS
+from tdtext import CHAPTER_DATA, POINTER_TABLE, RANKS, STATS
 
 esc = html.escape
 COVER = 'bg/34'  # 首页封面：草原
@@ -31,8 +31,7 @@ TABS = {'data': (('角色', 'data/characters.html'), ('职业', 'data/classes.ht
 INTRO = {  # 页面开头的说明
     '阵亡与战斗台词': '撤退、阵亡时的台词，以及和特定敌人交战时的对话。只在某一章里出现的（大多是敌方首领）收在那一章的剧情页末尾。',
     '未使用的剧情文本': 'ROM 里没有任何事件用到的剧情对话，多是改写前的旧稿，游戏中看不到。说话人按头像推断，前后不一定连贯。',
-    '其他文本（系统、说明、菜单等）': '系统提示、职业和道具说明、菜单文字等。本作以日版《烈火之剑》为底，军师、教学、评价等原版文本有一部分译成了中文但游戏里用不到，也收在这里；'
-                        '没有翻译的原版日文不收。',
+    '其他文本（系统、说明、菜单等）': '系统提示、职业和道具说明、菜单文字等。本作以日版《烈火之剑》为底，军师、教学、评价等原版文本有一部分译成了中文但游戏里用不到，也收在这里。',
 }
 LINK = '\0'  # 写页面时的占位前缀：换成到网站根目录的相对路径
 SORT_JS = ('<script>document.querySelectorAll("table.sort").forEach(function(t){t.tHead.querySelectorAll("th").forEach(function(th,i){'
@@ -159,15 +158,10 @@ def write_site(pages, glossary, units, items, music, enemies, site, art, chara):
                 if t in p.get('bgs', {}):
                     body.append(f'<figure class="scene"><img src="{LINK}img/{p["bgs"][t]}.png" alt="" loading="lazy"></figure>')
                 body.append(article(t, tag, lines, src))
-        said = ''.join(x for _, items in p['sections'] for _, _, lines in items for _, x in lines)
         notes = [INTRO[p['name']]] if p['name'] in INTRO else []
         if 'ks' in p:
             if any(t == 0x9C8 for _, items in p['sections'] for t, *_ in items):
                 notes.append('本章结束时可以选择是否进入外传：选「是」接下一页的外传，选「否」直接到再下一章。')
-            if KANA.search(said):
-                notes.append('本章有几段台词汉化时没有译出，仍是日文原文。')
-        if '?' in said:
-            notes.append('半角的「?」是汉化文本里本来就缺的字，照原样保留。')
         if notes:
             body.insert(2, '<div class="note">' + ''.join(f'<p>{n}</p>' for n in notes) + '</div>')
         if chmap:  # 放在正文后面、默认收起，不抢剧情的注意力
@@ -309,7 +303,7 @@ def write_data(doc, units, items, glossary, who, chapters, pairs):
     parts = []
     for kind in kinds:
         uniq = dict.fromkeys((r[2], r[3]) for r in glossary[1:] if r[0] == kind)  # 同名同说明的重复条目只留一条
-        parts.append((kind, '<table><tr><th>名称</th><th>说明</th></tr>'
+        parts.append((kind, '<table class="names"><tr><th>名称</th><th>说明</th></tr>'
                       + ''.join(f'<tr><td>{esc(n)}</td><td>{esc(d)}</td></tr>' for n, d in uniq) + '</table>'))
     sections_page(doc, 'data/names.html', '名词表', '', parts, sort=False)
 
@@ -465,7 +459,8 @@ def write_home(doc, chapters, epilogue):
     body = (f'<figure class="cover"><img src="{LINK}img/{COVER}.png" alt="">'
             '<figcaption><h1>火焰纹章 天地之剑</h1><p>《烈火之剑》同人改版，中文版全文本与资料</p></figcaption></figure>'
             '<div class="note intro"><p>日本作者 38% 以《火焰纹章 烈火之剑》为底制作的同人作品（日文名「天地の剣」，英文名 Sword of Heaven and Earth），'
-            '讲述琳的女儿萨娅在《封印之剑》同一时期的萨卡草原与伯尔尼作战的故事。中文版由 Logia（B 站：蒼碧の瞳，ROM 内署名「苍碧之瞳」）汉化。</p>'
+            '讲述琳的女儿萨娅在《封印之剑》同一时期的萨卡草原与伯尔尼作战的故事。'
+            '本站采用堇天重置汉化的 1.22 版，它以 Logia（B 站：蒼碧の瞳，即游戏里署名的「苍碧之瞳」）2022 年的汉化版为蓝本，全部重新翻译过。</p>'
             '<p>本站的文本和数据直接从中文版 ROM 中提取，仅供查阅参考，版权归原作者、汉化者和原作《火焰纹章》的权利方所有。</p></div>'
             + search_form('index.html')
             + '<ul class="quick">' + ''.join(f'<li><a href="{LINK}{href}">{t}</a></li>' for t, href in quick) + '</ul>'
@@ -473,7 +468,7 @@ def write_home(doc, chapters, epilogue):
             + '<h2>阅读说明</h2><div class="note">'
             '<p>外传可以不打：到了岔路，游戏会在上一章结束时问要不要进入。</p>'
             '<p>【】里是触发条件，例如【第3回合】【萨娅与戴杨交谈】；标着相反条件的段落（如【查干在队时】和【查干不在队时】）一次只会看到其中一种。</p>'
-            '<p>译文照 ROM 原样收录，人名前后写法不一（如莉蒂亚、莉蒂雅）和错别字都没有改动。'
+            '<p>译文照 ROM 原样收录，没有改动。'
             '每段开头的 #编号 是游戏内文本编号，可以用来精确定位和引用。</p></div>')
     doc('index.html', '火焰纹章 天地之剑 汉化版文本', body, wide=True)
 
